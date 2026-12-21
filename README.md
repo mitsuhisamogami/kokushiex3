@@ -288,6 +288,20 @@ ADMIN_EMAIL=your-admin@example.com ADMIN_PASSWORD=secure_password rails admin:cr
 - `DATABASE_URL`: PostgreSQL接続URL
 - その他のDevise/メール設定
 
+## SEO・Google Search Console
+
+- 正規URLは `https://app.kokushiex.com` に統一しています。
+- `https://app.kokushiex.com/sitemap.xml` はトップ、年度選択、演習可能な年度別過去問を動的に配信し、`robots.txt` から参照します。
+- 公開対象のHTMLページに固有のSEOタグを設定し、その他のHTMLページには `noindex` を設定します。
+
+本番デプロイ後に、以下の手順で検索流入を確認します。
+
+1. [Google Search Console](https://search.google.com/search-console/) で `kokushiex.com` のドメインプロパティを追加し、指定されたDNSレコードで所有権を確認する。
+2. `https://app.kokushiex.com/robots.txt` と `https://app.kokushiex.com/sitemap.xml` がHTTP 200を返し、サイトマップ内のURLがHTTP 200を返すことを確認する。
+3. サイトマップレポートから `https://app.kokushiex.com/sitemap.xml` を送信し、読み取り結果を確認する。
+4. URL検査でトップページ、年度選択ページ、収録済み年度別ページの公開URLを検査し、クロール可否と正規URL、インデックス状況を確認する。
+5. 検索パフォーマンスレポートで「理学療法士 国家試験 過去問」「理学療法士 国試 無料」などの検索クエリの表示回数、クリック数、CTRを継続的に確認する。
+
 ## レート制限運用方針（Render）
 
 - 当面は Render の単一インスタンス運用を前提として、`Rack::Attack` の `cache_store` に `memory_store` を使用します。

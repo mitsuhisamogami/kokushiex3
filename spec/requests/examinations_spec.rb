@@ -20,6 +20,7 @@ RSpec.describe 'Examinations' do
       it '正常にアクセスできる' do
         get examination_path(examination)
         expect(response).to have_http_status(:ok)
+        expect(response.parsed_body.at_css('head meta[name="robots"]')['content']).to eq('noindex')
       end
 
       it '分野別正答率を表示する' do

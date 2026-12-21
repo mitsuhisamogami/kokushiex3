@@ -1,3 +1,8 @@
+<% content_for :seo_head, public_seo_tags(
+     title: '理学療法士国家試験の過去問一覧',
+     description: '理学療法士国家試験の収録済み過去問を年度別に選択できます。模試形式や分野別の小テストで学習できます。',
+     path: tests_select_path
+   ) %>
 <% _base_tag_class =
      [
        'inline-flex cursor-pointer items-center gap-2 rounded-md border px-4 py-2',

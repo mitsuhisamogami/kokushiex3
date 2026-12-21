@@ -1,7 +1,12 @@
 <!DOCTYPE html>
 <html lang="ja">
   <head>
-    <title>国試ex_PT</title>
+    <% if content_for?(:seo_head) %>
+      <%= yield :seo_head %>
+    <% else %>
+      <title>国試ex_PT</title>
+      <meta name="robots" content="noindex">
+    <% end %>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
