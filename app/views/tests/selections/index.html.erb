@@ -56,10 +56,10 @@
           <% end %>
           <div class='mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4'>
             <% @tests.each do |test| %>
-              <%= button_to "第#{test.turn}回（#{test.year}年度）", test_path(test.id),
-                            class: 'w-full rounded-md border border-slate-200 bg-slate-50 px-4 py-2 text-center
-                            font-bold text-slate-800 shadow-sm transition hover:border-blue-200 hover:bg-blue-50
-                            hover:text-blue-950', method: :get %>
+              <%= link_to "第#{test.turn}回（#{test.year}年度）", test_path(test.id),
+                          class: 'block w-full rounded-md border border-slate-200 bg-slate-50 px-4 py-2 text-center
+                          font-bold text-slate-800 shadow-sm transition hover:border-blue-200 hover:bg-blue-50
+                          hover:text-blue-950' %>
             <% end %>
           </div>
         </div>
