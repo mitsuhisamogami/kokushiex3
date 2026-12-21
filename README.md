@@ -55,6 +55,19 @@ docker-compose exec web rails db:create
 docker-compose exec web rails db:prepare:development
 ```
 
+### 既存の開発環境を Ruby 4.0 / Rails 8.1 へ更新する場合
+
+既存の `gem_data` ボリュームには旧RubyでインストールしたGemが残っているため、イメージを再ビルドしてから新しいRubyで依存関係をインストールします。
+
+```bash
+docker compose build web
+docker compose run --rm --no-deps web bundle install
+docker compose up -d
+docker compose exec web bundle exec rails db:prepare:development
+```
+
+`postgres_data` ボリュームに保存されたDBはそのまま利用できます。
+
 ### 開発サーバー起動
 
 ```bash
