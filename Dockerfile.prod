@@ -19,9 +19,8 @@ ENV BUNDLE_WITHOUT="development test" \
 RUN bundle install
 
 COPY . .
-ENV RAILS_ENV=production \
-    SECRET_KEY_BASE_DUMMY=1
-RUN bundle exec rails assets:precompile
+ENV RAILS_ENV=production
+RUN SECRET_KEY_BASE_DUMMY=1 bundle exec rails assets:precompile
 
 FROM ruby:4.0.10-slim
 
