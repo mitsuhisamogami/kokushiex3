@@ -9,6 +9,10 @@ class UserResponsesController < ApplicationController
     begin
       # rescue内でparams再取得を防ぐため、事前に変数に格納
       test_id = sanitized_test_id
+      unless Test.available_for_practice.exists?(test_id)
+        return redirect_to tests_select_path, alert: 'この年度の過去問は未収録です。演習可能な年度を選択してください。'
+      end
+
       choice_ids = sanitized_choice_ids
 
       # 途中失敗時にExaminationだけが残らないよう、rescueはtransactionの外で行う
