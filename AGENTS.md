@@ -10,7 +10,7 @@
 - `docker-compose exec web bin/dev`：Rails サーバーと Tailwind ウォッチャーをまとめて起動し、開発ループを回します。
 - `docker-compose exec web bundle exec rspec`：RSpec を全件実行します。`spec/models/user_spec.rb` のようにパスを付けると対象を絞れます。
 - `docker-compose exec web bundle exec rubocop` および `docker-compose exec web bundle exec erblint --lint-all`：Ruby と ERB の静的解析を走らせ、スタイル違反を検出します。
-- `docker-compose exec web bundle exec annotate --models`：モデルのスキーマアノテーションを最新化します。DB 変更後に実行してください。
+- `docker-compose exec web bundle exec annotaterb models`：モデルのスキーマアノテーションを最新化します。DB 変更後に実行してください。
 - `docker-compose exec web rails console` で Rails コンソールへ、`docker-compose exec web rails tailwindcss:build` で単発ビルドが可能です。
 
 ## アーキテクチャ概要
@@ -22,7 +22,7 @@
 - Ruby はスペース 2 つのインデント、メソッドは `snake_case`、クラス・モジュールは `CamelCase` で統一します。ビジネスロジックはサービスやフォームオブジェクトに寄せ、コントローラを薄く保ちます。
 - JavaScript は Stimulus の命名 (`*_controller.js`) とディレクトリ構造に従います。スタイルは Tailwind のユーティリティクラスを優先し、共通化が必要な場合のみ CSS を追加します。
 - コミット前に RuboCop を必ず実行し、`rubocop -a` での自動修正は差分を確認したうえで使用します。ERB は `app/views/shared` などにパーシャル化して再利用性を高めます。
-- `annotate` で付与されるスキーマコメントを更新し忘れないよう、マイグレーション後に再生成してください。
+- `annotaterb` で付与されるスキーマコメントを更新し忘れないよう、マイグレーション後に再生成してください。
 
 ## テストガイドライン
 - RSpec と FactoryBot を基本とし、ファイル名は `*_spec.rb` で対象クラスと同じ階層に配置します（例：`app/models/user.rb` → `spec/models/user_spec.rb`）。
