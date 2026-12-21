@@ -11,11 +11,19 @@
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%= stylesheet_link_tag 'tailwind', 'inter-font', 'data-turbo-track': 'reload' %>
+    <% if analytics_measurement_id %>
+      <meta name="analytics-measurement-id" content="<%= analytics_measurement_id %>"
+            data-debug="<%= Rails.env.development? %>">
+    <% end %>
     <%= javascript_importmap_tags %>
 
   </head>
 
-  <body class="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+  <body class="flex min-h-screen flex-col bg-slate-50 text-slate-900"
+        data-analytics-page="<%= analytics_page %>" data-analytics-user-type="<%= analytics_user_type %>">
+    <% if flash[:analytics_event] %>
+      <%= analytics_event_marker(**flash[:analytics_event].deep_symbolize_keys) %>
+    <% end %>
     <%= render 'layouts/header' %>
     <div class="flash">
       <%= render 'layouts/flash' %>

@@ -22,6 +22,7 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
   def redirect_oauth_result(result)
     if result.success?
       sign_in(:user, result.user)
+      queue_analytics_event(:sign_up, method: result.identity.provider) if result.new_registration
       redirect_to after_sign_in_path_for(result.user), notice: result.message
     else
       redirect_to failure_redirect_path, alert: result.message

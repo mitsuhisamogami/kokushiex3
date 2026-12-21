@@ -1,4 +1,5 @@
 <%= turbo_stream.replace "mini_test_answers" do %>
+  <%= analytics_event_marker(name: :mini_test_complete) %>
   <%= render 'mini_tests/answers', selected_answers: @selected_answers, questions: @questions %>
 <% end %>
 

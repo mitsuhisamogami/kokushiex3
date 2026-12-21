@@ -22,6 +22,7 @@ class UserResponsesController < ApplicationController
                                    attempt_date: DateTime.current,
                                    choice_ids:)
       end
+      queue_analytics_event(:exam_complete, exam_year: examination.test.year)
       redirect_to examination_path(examination), notice: '試験結果を保存しました'
     rescue StandardError => e
       logger.error("試験結果の保存エラー: #{e.message}")

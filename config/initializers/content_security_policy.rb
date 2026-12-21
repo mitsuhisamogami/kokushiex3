@@ -42,10 +42,8 @@ Rails.application.configure do
   end
 
   # Import Mapsとインラインスクリプト/スタイル用のnonce生成
-  # セッションIDを使用することで、リクエストごとに一意な値を生成
-  config.content_security_policy_nonce_generator = ->(request) {
-    request.session.id.to_s
-  }
+  # セッション未作成の初回アクセスでも、リクエストごとにランダムな値を生成する。
+  config.content_security_policy_nonce_generator = ->(_request) { SecureRandom.base64(16) }
 
   # nonceを適用するディレクティブを指定
   # script-src: Import Maps、インラインスクリプト

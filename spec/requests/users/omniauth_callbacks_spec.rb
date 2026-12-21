@@ -293,6 +293,18 @@ RSpec.describe 'Users::omniauth_callbacks' do
       end
     end
 
+    it '新規登録のみ計測イベントを発行する' do
+      allow(Analytics).to receive(:measurement_id).and_return('G-TEST123')
+      google_callback
+      follow_redirect!
+      marker = response.parsed_body.at_css('[data-analytics-event="sign_up"]')
+      expect(JSON.parse(marker['data-analytics-parameters'])).to eq('method' => 'google_oauth2')
+
+      google_callback
+      follow_redirect!
+      expect(response.parsed_body.at_css('[data-analytics-event="sign_up"]')).to be_nil
+    end
+
     it 'tokenやraw_infoをUserIdentityへ保存しない' do
       google_callback
 
@@ -398,6 +410,18 @@ RSpec.describe 'Users::omniauth_callbacks' do
         expect(identity.name).to eq 'LINE User'
         expect(identity.image_url).to eq 'https://example.com/line-avatar.png'
       end
+    end
+
+    it '新規登録のみ計測イベントを発行する' do
+      allow(Analytics).to receive(:measurement_id).and_return('G-TEST123')
+      line_callback
+      follow_redirect!
+      marker = response.parsed_body.at_css('[data-analytics-event="sign_up"]')
+      expect(JSON.parse(marker['data-analytics-parameters'])).to eq('method' => 'line')
+
+      line_callback
+      follow_redirect!
+      expect(response.parsed_body.at_css('[data-analytics-event="sign_up"]')).to be_nil
     end
 
     it 'tokenやraw_infoをUserIdentityへ保存しない' do

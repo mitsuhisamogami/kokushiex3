@@ -52,6 +52,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
 
   # The path used after sign up.
   def after_sign_up_path_for(_resource)
+    queue_analytics_event(:sign_up, method: :email)
     dashboard_path
   end
 
