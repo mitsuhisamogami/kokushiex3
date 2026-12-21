@@ -2,7 +2,7 @@ require 'rails_helper'
 
 # rubocop:disable-next RSpec/DescribeClass
 RSpec.describe 'major question tag fixture' do
-  let(:fixture_path) { Rails.root.join('db/fixtures/production/07_question_major_tag.rb') }
+  let(:fixture_path) { Rails.root.join('db/fixtures/production/15_question_major_tag.rb') }
 
   def generated_question_tags
     records = nil
