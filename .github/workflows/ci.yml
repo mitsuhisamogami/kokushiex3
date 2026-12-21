@@ -16,7 +16,7 @@ jobs:
           POSTGRES_PASSWORD: password
         options: --health-cmd="pg_isready -U postgres" --health-interval=5s --health-timeout=2s --health-retries=5
     container:
-      image: ruby:3.3.8
+      image: ruby:4.0.10
       env:
         RAILS_ENV: test
         RAILS_MASTER_KEY: ${{ secrets.RAILS_MASTER_KEY }}
@@ -39,7 +39,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     container:
-      image: ruby:3.3.8
+      image: ruby:4.0.10
     steps:
       - uses: actions/checkout@v4
       - name: setup ruby bundle

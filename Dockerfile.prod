@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM ruby:3.3.8-slim AS build
+FROM ruby:4.0.10-slim AS build
 
 RUN apt-get update -qq \
   && apt-get install -y --no-install-recommends \
@@ -23,7 +23,7 @@ ENV RAILS_ENV=production \
     SECRET_KEY_BASE_DUMMY=1
 RUN bundle exec rails assets:precompile
 
-FROM ruby:3.3.8-slim
+FROM ruby:4.0.10-slim
 
 RUN apt-get update -qq \
   && apt-get install -y --no-install-recommends \
