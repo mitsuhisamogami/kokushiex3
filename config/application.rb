@@ -20,7 +20,7 @@ Bundler.require(*Rails.groups)
 module App
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults 7.0
+    config.load_defaults 8.1
     config.i18n.default_locale = :ja
 
     # Please, add to the `ignore` list any other `lib` subdirectories that do
@@ -38,6 +38,9 @@ module App
 
     # Don't generate system test files.
     config.generators.system_tests = nil
+
+    # 画像の添付・変換機能を使用しないため、画像処理を無効化する
+    config.active_storage.variant_processor = :disabled
     # Sidekiq常駐ワーカーを使わないため、プロセス内実行の既定アダプタを使用する
     config.active_job.queue_adapter = :async
 

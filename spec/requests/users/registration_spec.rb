@@ -4,7 +4,7 @@ RSpec.describe 'Users::registrations' do
   let(:user) { create(:user) }
 
   def parsed_response
-    Nokogiri::HTML(response.body)
+    response.parsed_body
   end
 
   describe 'GET /users/sign_up' do

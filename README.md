@@ -13,8 +13,8 @@
 
 ## 技術スタック
 
-- **Ruby**: 3.3.8
-- **Rails**: 7.2.2.2
+- **Ruby**: 4.0.10
+- **Rails**: 8.1.4.1
 - **Database**: MySQL 8.4.3（開発環境）、PostgreSQL（本番環境）
 - **Authentication**: Devise
 - **Authorization**: Pundit
@@ -31,7 +31,7 @@
 - **Pundit**: リソースベースの認可制御
 - **Rack::Attack**: レート制限によるDoS/ブルートフォース攻撃対策
 - **Strong Parameters**: Mass Assignment攻撃対策
-- **Rails 7.2.2.2**: 最新のセキュリティパッチ適用済み
+- **Rails 8.1.4.1**: 最新のセキュリティパッチ適用済み
 
 詳細は [CLAUDE.md](CLAUDE.md) を参照してください。
 
@@ -54,6 +54,19 @@ docker-compose exec web rails db:create
 # マイグレーションと開発用シードデータ読み込み
 docker-compose exec web rails db:prepare:development
 ```
+
+### 既存の開発環境を Ruby 4.0 / Rails 8.1 へ更新する場合
+
+既存の `gem_data` ボリュームには旧RubyでインストールしたGemが残っているため、イメージを再ビルドしてから新しいRubyで依存関係をインストールします。
+
+```bash
+docker compose build web
+docker compose run --rm --no-deps web bundle install
+docker compose up -d
+docker compose exec web bundle exec rails db:prepare:development
+```
+
+`postgres_data` ボリュームに保存されたDBはそのまま利用できます。
 
 ### 開発サーバー起動
 
@@ -186,7 +199,7 @@ docker-compose exec web bundle exec rubocop
 docker-compose exec web bundle exec rubocop -a
 
 # ERBファイルのLint
-docker-compose exec web bundle exec erblint --lint-all
+docker-compose exec web bundle exec erb_lint --lint-all
 ```
 
 ## データベース

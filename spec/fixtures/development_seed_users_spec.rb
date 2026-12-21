@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-# rubocop:disable RSpec/DescribeClass
+# rubocop:disable-next RSpec/DescribeClass
 RSpec.describe 'development seed users' do
   def parse_seed_value(string:, boolean:, integer:)
     return boolean == 'true' if boolean
@@ -39,4 +39,3 @@ RSpec.describe 'development seed users' do
     expect(production_sources).not_to include(a_string_matching(/User\.seed/))
   end
 end
-# rubocop:enable RSpec/DescribeClass

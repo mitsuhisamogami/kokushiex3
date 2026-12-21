@@ -4,7 +4,7 @@
 
 ## プロジェクト概要
 
-kokushiEXは理学療法士国家試験の過去問練習用のRails 7.2アプリケーション（Ruby 3.3.8）です。
+kokushiEXは理学療法士国家試験の過去問練習用のRails 8.1アプリケーション（Ruby 4.0.10）です。
 
 ## 開発コマンド
 
@@ -62,10 +62,10 @@ bundle exec rubocop
 bundle exec rubocop -a
 
 # ERBファイルのLint
-bundle exec erblint --lint-all
+bundle exec erb_lint --lint-all
 
 # モデルアノテーション更新
-bundle exec annotate --models
+bundle exec annotaterb models
 ```
 
 ### アセットコンパイル
@@ -155,8 +155,8 @@ users: { username, email, encrypted_password, confirmation_token, ... } # Devise
 
 ## 技術スタック
 
-- **Ruby**: 3.3.8
-- **Rails**: 7.2
+- **Ruby**: 4.0.10
+- **Rails**: 8.1.4.1
 - **Database**: MySQL 8.4.3（開発環境）、PostgreSQL（本番環境）
 - **Authentication**: Deviseとconfirmableモジュール
 - **Background Jobs**: SidekiqとRedis
@@ -334,8 +334,8 @@ Mass Assignment攻撃を防ぐため、全コントローラーでStrong Paramet
 
 ### 6. Rails セキュリティアップデート
 
-- **Rails 7.2.2.2**: セキュリティパッチ（CVE-2025-24293、CVE-2025-55193）を適用
-- **Ruby 3.3.8**: 最新の安定版を使用
+- **Rails 8.1.4.1**: 2026年11月4日のセキュリティ修正を適用
+- **Ruby 4.0.10**: 最新の安定版を使用
 
 ## コードスタイルとパターン
 

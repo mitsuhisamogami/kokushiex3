@@ -80,7 +80,7 @@ class UserResponse < ApplicationRecord
   end
 
   def self.ensure_no_duplicates!(choice_ids)
-    duplicates = choice_ids.each_with_object(Hash.new(0)) { |value, counts| counts[value] += 1 }
+    duplicates = choice_ids.tally
                            .select { |_value, count| count > 1 }
                            .keys
     raise ArgumentError, "Duplicate Choice IDs detected: #{duplicates.join(', ')}" if duplicates.present?
