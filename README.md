@@ -13,8 +13,8 @@
 
 ## 技術スタック
 
-- **Ruby**: 3.3.8
-- **Rails**: 7.2.2.2
+- **Ruby**: 4.0.10
+- **Rails**: 8.1.4.1
 - **Database**: MySQL 8.4.3（開発環境）、PostgreSQL（本番環境）
 - **Authentication**: Devise
 - **Authorization**: Pundit
@@ -31,7 +31,7 @@
 - **Pundit**: リソースベースの認可制御
 - **Rack::Attack**: レート制限によるDoS/ブルートフォース攻撃対策
 - **Strong Parameters**: Mass Assignment攻撃対策
-- **Rails 7.2.2.2**: 最新のセキュリティパッチ適用済み
+- **Rails 8.1.4.1**: 最新のセキュリティパッチ適用済み
 
 詳細は [CLAUDE.md](CLAUDE.md) を参照してください。
 
