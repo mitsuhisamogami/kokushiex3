@@ -13,6 +13,7 @@ RSpec.describe 'Tests::Selections' do
       get tests_select_path
 
       expect(response).to have_http_status(:success)
+      expect(response.parsed_body.css('#year-panel h1').map(&:text)).to eq(['年度から選択'])
       expect(response.body).to match(/第61回（2026年度）.*第60回（2025年度）.*第59回（2024年度）/m)
       expect(response.body).not_to include('2022年度', '2023年度')
       links = response.parsed_body.css('#year-panel a[href]').pluck('href')
