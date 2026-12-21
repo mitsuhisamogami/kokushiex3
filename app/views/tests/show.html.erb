@@ -3,6 +3,7 @@
      description: "第#{@test.turn}回（#{@test.year}年度）の理学療法士国家試験の過去問#{@questions.size}問を演習できます。午前・午後の問題に対応しています。",
      path: test_path(@test.id)
    ) %>
+<%= analytics_event_marker(name: :exam_start, parameters: { exam_year: @test.year }) %>
 <%= form_with url: user_responses_path, method: :post, scope: :user_response do |f| %>
   <%= f.hidden_field :test_id, value: @test.id %>
   <%= render 'question', question: @question %>

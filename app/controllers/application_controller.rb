@@ -13,6 +13,13 @@ class ApplicationController < ActionController::Base
     devise_parameter_sanitizer.permit(:account_update, keys: [:username])
   end
 
+  def queue_analytics_event(name, **parameters)
+    return unless Analytics.measurement_id
+
+    # 成功後のリダイレクト先で一度だけ表示する。
+    flash[:analytics_event] = { name: name, parameters: parameters } # rubocop:disable Rails/ActionControllerFlashBeforeRender
+  end
+
   # Devise認証失敗時のリダイレクト先をカスタマイズ
   def after_sign_in_path_for(resource)
     stored_location_for(resource) || root_path

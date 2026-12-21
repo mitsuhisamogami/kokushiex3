@@ -23,6 +23,7 @@ class Users::SessionsController < Devise::SessionsController
   def guest_sign_in
     user = User.create_guest
     sign_in user
+    queue_analytics_event(:guest_login)
     redirect_to tests_select_path, notice: 'ゲストユーザーとしてログインしました。'
   end
 

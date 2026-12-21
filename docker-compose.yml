@@ -12,6 +12,7 @@ services:
     depends_on:
       - db
     environment:
+      GA_MEASUREMENT_ID: ${GA_MEASUREMENT_ID:-}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
       LINE_CLIENT_ID: ${LINE_CLIENT_ID:-}

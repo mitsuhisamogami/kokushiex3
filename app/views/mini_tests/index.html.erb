@@ -1,3 +1,4 @@
+<%= analytics_event_marker(name: :mini_test_start) if @questions.any? %>
 <%= form_with url: mini_tests_path do |f| %>
   <% @questions.each do |question| %>
     <%= hidden_field_tag 'question_ids[]', question.id %>

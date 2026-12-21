@@ -320,3 +320,50 @@ ADMIN_EMAIL=your-admin@example.com ADMIN_PASSWORD=secure_password rails admin:cr
 ## ライセンス
 
 このプロジェクトは私的利用を目的としています。
+
+## Google Analytics 4（GA4）
+
+### 環境設定
+
+- 本番用と検証用に別々の GA4 プロパティとウェブデータストリームを作成する。
+- Render の Web サービスに本番用の `GA_MEASUREMENT_ID=G-XXXXXXXXXX` を設定する。再デプロイ後に有効になる。
+- 開発時に確認する場合は、ローカルの `.env` に検証用の測定 ID を設定して Web サービスを再起動する。開発環境のイベントは DebugView 用のデバッグモードで送信される。未設定・不正な ID・Rails の test 環境では Google タグを読み込まない。
+- 各ストリームの「拡張計測機能」を無効にする（自動イベントには実際の URL やフォーム情報が含まれる可能性があり、Turbo による重複計測も防ぐため）。
+- Google シグナルと広告向けのデータ収集を無効にし、データの編集（メールアドレスの編集）も有効にする。
+- OAuth の認証プロバイダーを不要な参照元として設定し、認証後の流入元の上書きを防ぐ。
+
+### イベントとパラメータ
+
+| イベント | 発火条件 | 追加パラメータ |
+| --- | --- | --- |
+| `page_view` | 初回表示・Turbo による画面遷移（キャッシュ復元を含む） | 画面種別に正規化した URL・タイトル・参照元 |
+| `guest_cta_click` | トップの登録不要ボタンを押した時 | |
+| `guest_login` | ゲストログイン成功 | |
+| `sign_up` | メール・Google・LINE での新規会員登録成功 | `method` |
+| `exam_start` | 年度別模試の問題画面を新規表示 | `exam_year` |
+| `exam_complete` | 模試の採点・受験結果の保存成功 | `exam_year` |
+| `mini_test_start` | 小テストの出題成功 | |
+| `mini_test_complete` | 小テストの採点成功（Turbo Stream） | |
+
+全イベントに `user_type`（`anonymous` / `guest` / `member`）を付与する。
+URL のクエリ、実際の会員・受験 ID、入力値、回答、および任意の参照元 URL は送信しない。
+既知の検索・SNS 参照元はホストのみ送信し、それ以外は共通の参照元に集約する。流入元を識別する場合は、例えば `?utm_source=line&utm_medium=social` を告知リンクに付与する。
+`utm_source` は google / bing / yahoo / x / twitter / facebook / instagram / line / youtube、
+`utm_medium` は organic / social / referral / email / cpc / paid_social の既知値のみを許可する。任意のキャンペーン名や個別の外部リンクは計測しない。
+
+### レポート設定
+
+1. GA4 の管理画面でイベントスコープのカスタムディメンション `user_type` と `exam_year` を登録する。
+2. 「レポート > 集客 > トラフィック獲得」でセッションの参照元/メディア・アクティブユーザーを確認する。
+3. 「探索 > ファネルデータ探索」で次の順序のファネルを作成し、ユーザー数・ステップ間の転換率を確認する。
+   - ゲスト利用：`page_view`（ページがトップ） → `guest_cta_click` → `guest_login`
+   - 会員登録：`page_view`（ページがトップ） → `sign_up`
+   - 模試：`exam_start` → `exam_complete`
+   - 小テスト：`mini_test_start` → `mini_test_complete`
+   - 必要に応じて `user_type` で内訳を表示する。
+4. 会員登録・模試完了・小テスト完了をキーイベントとして登録する（初回のイベント受信後）。
+5. 検証用ストリームで Tag Assistant / DebugView を利用し、実際の操作で各イベントが一度ずつ受信されることを確認する。通常のログイン、登録失敗、採点失敗、戻る操作で成功イベントが重複しないことも確認する。
+   ローカルの JavaScript テストは `node --test spec/javascript/analytics_test.mjs` で実行できる。
+6. ブラウザのネットワークで GA4 の送信内容を確認し、クエリ・認証トークン・メールアドレス・氏名・回答・会員 ID が含まれないことを確認する。
+
+GA4 のユーザー数はブラウザ等に基づく推計値で、DB の会員数とは異なる。

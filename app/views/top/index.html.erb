@@ -41,6 +41,7 @@
           <% else %>
             <%= button_to '登録不要で過去問を解く', users_guest_sign_in_path,
                           method: :post,
+                          data: { analytics_click: 'guest_cta_click' },
                           class: 'inline-flex min-h-14 w-full items-center justify-center rounded-lg bg-blue-700 ' \
                                  'px-8 py-3 text-lg font-bold text-white shadow-xl shadow-blue-800/20 transition ' \
                                  'hover:bg-blue-800 sm:w-auto' %>

@@ -1,6 +1,6 @@
 module Oauth
   class IdentityAuthenticator
-    Result = Data.define(:status, :user, :identity, :message) do
+    Result = Data.define(:status, :user, :identity, :message, :new_registration) do
       def success?
         status == :success
       end
@@ -113,11 +113,12 @@ module Oauth
     end
 
     def success(user, identity, message_key)
-      Result.new(status: :success, user:, identity:, message: message(message_key))
+      Result.new(status: :success, user:, identity:, message: message(message_key),
+                 new_registration: message_key == :signed_up)
     end
 
     def failure(message_key)
-      Result.new(status: :failure, user: nil, identity: nil, message: message(message_key))
+      Result.new(status: :failure, user: nil, identity: nil, message: message(message_key), new_registration: false)
     end
 
     def message(key)
