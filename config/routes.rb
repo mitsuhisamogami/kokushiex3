@@ -12,6 +12,7 @@ Rails.application.routes.draw do
   end
 
   root to: 'top#index'
+  get '/sitemap.xml', to: 'sitemaps#show', defaults: { format: :xml }, format: false
   get '/dashboard' => 'dashboard#index'
   # TODO: registrationのeditをaccountにしたい
   get '/account' => 'accounts#show'

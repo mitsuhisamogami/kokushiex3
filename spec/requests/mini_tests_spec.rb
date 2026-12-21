@@ -21,6 +21,7 @@ RSpec.describe 'MiniTests' do
       it 'returns http success' do
         get('/mini_tests', params:)
         expect(response).to have_http_status(:success)
+        expect(response.parsed_body.at_css('head meta[name="robots"]')['content']).to eq('noindex')
       end
     end
 

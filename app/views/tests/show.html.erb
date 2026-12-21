@@ -1,3 +1,8 @@
+<% content_for :seo_head, public_seo_tags(
+     title: "第#{@test.turn}回 理学療法士国家試験の過去問（#{@test.year}年度）",
+     description: "第#{@test.turn}回（#{@test.year}年度）の理学療法士国家試験の過去問#{@questions.size}問を演習できます。午前・午後の問題に対応しています。",
+     path: test_path(@test.id)
+   ) %>
 <%= form_with url: user_responses_path, method: :post, scope: :user_response do |f| %>
   <%= f.hidden_field :test_id, value: @test.id %>
   <%= render 'question', question: @question %>

@@ -1,3 +1,8 @@
+<% content_for :seo_head, public_seo_tags(
+     title: '理学療法士国家試験の過去問一覧',
+     description: '理学療法士国家試験の収録済み過去問を年度別に選択できます。模試形式や分野別の小テストで学習できます。',
+     path: tests_select_path
+   ) %>
 <% _base_tag_class =
      [
        'inline-flex cursor-pointer items-center gap-2 rounded-md border px-4 py-2',
@@ -43,7 +48,7 @@
             <div class='grid h-12 w-12 place-items-center rounded-lg bg-blue-50'>
               <%= image_tag 'calendar.png', class: 'h-10 w-10' %>
             </div>
-            <h2 class='font-bold text-xl text-slate-950'>年度から選択</h2>
+            <h1 class='font-bold text-xl text-slate-950'>年度から選択</h1>
           </div>
 
           <% if @tests.empty? %>
@@ -51,10 +56,10 @@
           <% end %>
           <div class='mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4'>
             <% @tests.each do |test| %>
-              <%= button_to "第#{test.turn}回（#{test.year}年度）", test_path(test.id),
-                            class: 'w-full rounded-md border border-slate-200 bg-slate-50 px-4 py-2 text-center
-                            font-bold text-slate-800 shadow-sm transition hover:border-blue-200 hover:bg-blue-50
-                            hover:text-blue-950', method: :get %>
+              <%= link_to "第#{test.turn}回（#{test.year}年度）", test_path(test.id),
+                          class: 'block w-full rounded-md border border-slate-200 bg-slate-50 px-4 py-2 text-center
+                          font-bold text-slate-800 shadow-sm transition hover:border-blue-200 hover:bg-blue-50
+                          hover:text-blue-950' %>
             <% end %>
           </div>
         </div>
