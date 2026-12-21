@@ -17,7 +17,12 @@
         </h1>
 
         <p class="mt-5 text-base font-medium leading-8 text-slate-700 sm:text-lg">
-          過去10年分の国家試験に対応。インターネット環境があれば
+          <% if @tests.any? %>
+            <%= past_exam_coverage(@tests) %>の<%= @tests.size %>年分・<%= number_with_delimiter(@question_count) %>問に対応。
+          <% else %>
+            国家試験の過去問を準備中です。
+          <% end %>
+          インターネット環境があれば
           どこでも学習でき、採点の手間を省きながら過去問の
           受験データをもとに学習できます。
         </p>
@@ -60,8 +65,14 @@
           <%= image_tag 'calendar.png', class: 'h-14 w-14 object-contain' %>
         </div>
         <div>
-          <h2 class="text-xl font-black leading-7 text-blue-950">過去10年分に対応</h2>
-          <p class="mt-2 text-base font-medium leading-7 text-slate-700">国家試験の過去問をまとめて学習</p>
+          <% if @tests.any? %>
+            <h2 class="text-xl font-black leading-7 text-blue-950">
+              <%= @tests.size %>年分・<%= number_with_delimiter(@question_count) %>問に対応
+            </h2>
+            <p class="mt-2 text-base font-medium leading-7 text-slate-700"><%= past_exam_coverage(@tests) %>の過去問を学習</p>
+          <% else %>
+            <h2 class="text-xl font-black leading-7 text-blue-950">過去問を準備中</h2>
+          <% end %>
         </div>
       </div>
 

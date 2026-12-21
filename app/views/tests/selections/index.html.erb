@@ -46,6 +46,9 @@
             <h2 class='font-bold text-xl text-slate-950'>年度から選択</h2>
           </div>
 
+          <% if @tests.empty? %>
+            <p class='mt-6 text-slate-700'>演習できる年度は現在準備中です。</p>
+          <% end %>
           <div class='mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4'>
             <% @tests.each do |test| %>
               <%= button_to "第#{test.turn}回（#{test.year}年度）", test_path(test.id),

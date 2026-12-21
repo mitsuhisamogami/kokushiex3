@@ -3,8 +3,8 @@ require 'rails_helper'
 RSpec.describe 'UserResponses' do
   describe 'POST /create' do
     let(:user) { create(:user) }
-    let(:test) { create(:test) }
-    let(:test_session) { create(:test_session, test:) }
+    let(:test) { create(:test, :available_for_practice) }
+    let(:test_session) { test.test_sessions.first }
     let(:question) { create(:question, test_session:) }
     let(:choice_ids) { create_list(:choice, 3, question:).map(&:id) }
     let(:examination) { create(:examination, user:, test:) }
@@ -48,6 +48,18 @@ RSpec.describe 'UserResponses' do
       end
 
       context '異常系' do
+        it '未収録年度の直接提出を拒否し、受験結果・採点結果を作成しない' do
+          empty_test = create(:test)
+          score_count = Score.count
+
+          expect do
+            post user_responses_path, params: { user_response: { test_id: empty_test.id } }
+          end.not_to change(Examination, :count)
+          expect(Score.count).to eq(score_count)
+          expect(response).to redirect_to(tests_select_path)
+          expect(flash[:alert]).to include('この年度の過去問は未収録です。')
+        end
+
         it 'newテンプレートがレンダリングされ、エラーメッセージが表示される' do
           allow(Examination).to receive(:create_result!).and_raise(StandardError)
 
