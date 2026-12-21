@@ -38,6 +38,9 @@ module App
 
     # Don't generate system test files.
     config.generators.system_tests = nil
+
+    # 画像の添付・変換機能を使用しないため、画像処理を無効化する
+    config.active_storage.variant_processor = :disabled
     # Sidekiq常駐ワーカーを使わないため、プロセス内実行の既定アダプタを使用する
     config.active_job.queue_adapter = :async
 
