@@ -2,6 +2,26 @@ require 'rails_helper'
 
 RSpec.describe 'Tops' do
   describe 'GET /' do
+    it '未ログイン時にゲストログインのPOSTフォームと会員登録・ログインへの導線を表示する' do
+      get root_path
+
+      hero = Capybara.string(response.body).find('section', match: :first)
+      expect(hero).to have_selector("form[action='#{users_guest_sign_in_path}'][method='post'] button",
+                                    text: '登録不要で過去問を解く')
+      expect(hero).to have_text("会員登録不要で#{User::GUEST_EXAM_LIMIT}回まで過去問演習ができます。")
+      expect(hero).to have_link('無料会員登録', href: new_user_registration_path)
+      expect(hero).to have_link('ログイン', href: new_user_session_path)
+    end
+
+    it 'ログイン済みの場合は試験選択へのリンクを表示する' do
+      sign_in create(:user)
+      get root_path
+
+      hero = Capybara.string(response.body).find('section', match: :first)
+      expect(hero).to have_link('過去問演習を始める', href: tests_select_path)
+      expect(hero).to have_no_button('登録不要で過去問を解く')
+    end
+
     it '収録年度がない場合は準備中と表示する' do
       create(:test, year: '2022')
 
