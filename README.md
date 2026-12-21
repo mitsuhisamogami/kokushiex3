@@ -186,7 +186,7 @@ docker-compose exec web bundle exec rubocop
 docker-compose exec web bundle exec rubocop -a
 
 # ERBファイルのLint
-docker-compose exec web bundle exec erblint --lint-all
+docker-compose exec web bundle exec erb_lint --lint-all
 ```
 
 ## データベース

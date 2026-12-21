@@ -24,8 +24,8 @@ gem 'turbo-rails'
 # Hotwire's modest JavaScript framework [https://stimulus.hotwired.dev]
 gem 'stimulus-rails'
 
-# Use Tailwind CSS [https://github.com/rails/tailwindcss-rails]
-gem 'tailwindcss-rails'
+# Use Tailwind CSS v3 until the existing styles are migrated to v4.
+gem 'tailwindcss-rails', '~> 3.3.1'
 
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem 'jbuilder'
@@ -80,7 +80,7 @@ group :development, :test do
   gem 'launchy'
   gem 'letter_opener_web'
   gem 'rails-controller-testing'
-  gem 'rspec-rails'
+  gem 'rspec-rails', '~> 8.1.0'
 end
 
 group :development do
@@ -88,6 +88,8 @@ group :development do
   gem 'annotaterb', '~> 4.26.0'
   gem 'better_errors'
   gem 'binding_of_caller'
+  gem 'brakeman', require: false
+  gem 'bundler-audit', require: false
   gem 'erb_lint', require: false
   gem 'rubocop'
   gem 'rubocop-performance', require: false
@@ -105,5 +107,4 @@ end
 group :test do
   gem 'capybara'
   gem 'selenium-webdriver'
-  gem 'webdrivers'
 end

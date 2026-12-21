@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# rubocop:disable Metrics/ModuleLength
+# rubocop:disable-next Metrics/ModuleLength
 module OauthTestHelpers
   GOOGLE_CLIENT_ID = 'google-client-id'
   GOOGLE_CLIENT_SECRET = 'google-client-secret'
@@ -154,7 +154,6 @@ module OauthTestHelpers
     end
   end
 end
-# rubocop:enable Metrics/ModuleLength
 
 RSpec.configure do |config|
   config.include OauthTestHelpers

@@ -17,7 +17,7 @@ RSpec.describe 'Users::sessions' do
   end
 
   def parsed_response
-    Nokogiri::HTML(response.body)
+    response.parsed_body
   end
 
   describe 'POST /users/sign_in' do

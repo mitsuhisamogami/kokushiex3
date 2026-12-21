@@ -9,7 +9,7 @@
 - `docker-compose up -d`：MySQL・Redis・Rails コンテナをバックグラウンド起動します。
 - `docker-compose exec web bin/dev`：Rails サーバーと Tailwind ウォッチャーをまとめて起動し、開発ループを回します。
 - `docker-compose exec web bundle exec rspec`：RSpec を全件実行します。`spec/models/user_spec.rb` のようにパスを付けると対象を絞れます。
-- `docker-compose exec web bundle exec rubocop` および `docker-compose exec web bundle exec erblint --lint-all`：Ruby と ERB の静的解析を走らせ、スタイル違反を検出します。
+- `docker-compose exec web bundle exec rubocop` および `docker-compose exec web bundle exec erb_lint --lint-all`：Ruby と ERB の静的解析を走らせ、スタイル違反を検出します。
 - `docker-compose exec web bundle exec annotaterb models`：モデルのスキーマアノテーションを最新化します。DB 変更後に実行してください。
 - `docker-compose exec web rails console` で Rails コンソールへ、`docker-compose exec web rails tailwindcss:build` で単発ビルドが可能です。
 

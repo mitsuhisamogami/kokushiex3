@@ -1,6 +1,6 @@
 inherit_from: .rubocop_todo.yml
 
-require:
+plugins:
   - rubocop-rails
   - rubocop-performance
   - rubocop-rspec
@@ -9,8 +9,8 @@ require:
 # This file overrides https://github.com/bbatsov/rubocop/blob/master/config/default.yml
 
 AllCops:
-  TargetRubyVersion: 3.3.1
-  TargetRailsVersion: 7.0.8.1
+  TargetRubyVersion: 4.0
+  TargetRailsVersion: 8.1
   NewCops: enable
   SuggestExtensions: false
   DisplayCopNames: true
@@ -22,7 +22,6 @@ AllCops:
     - 'bin/**/*'
     - 'tmp/**/*'
     - 'config/**/*'
-    - 'lib/tasks/auto_annotate_models.rake'
 # Rails: Rails関連のルールを有効にする
 Rails:
   Enabled: true
@@ -43,8 +42,8 @@ Style/ClassAndModuleChildren:
 Style/Documentation:
   Enabled: false
 
-# Naming/PredicateName: プレディケート名のスタイルチェックを無効にする
-Naming/PredicateName:
+# Naming/PredicatePrefix: プレディケート名のスタイルチェックを無効にする
+Naming/PredicatePrefix:
   Enabled: false
 
 # Style/FrozenStringLiteralComment: フローズン文字列リテラルコメントのスタイルチェックを無効にする

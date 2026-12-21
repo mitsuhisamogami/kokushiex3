@@ -62,10 +62,10 @@ bundle exec rubocop
 bundle exec rubocop -a
 
 # ERBファイルのLint
-bundle exec erblint --lint-all
+bundle exec erb_lint --lint-all
 
 # モデルアノテーション更新
-bundle exec annotate --models
+bundle exec annotaterb models
 ```
 
 ### アセットコンパイル
@@ -156,7 +156,7 @@ users: { username, email, encrypted_password, confirmation_token, ... } # Devise
 ## 技術スタック
 
 - **Ruby**: 4.0.10
-- **Rails**: 7.2
+- **Rails**: 8.1.4.1
 - **Database**: MySQL 8.4.3（開発環境）、PostgreSQL（本番環境）
 - **Authentication**: Deviseとconfirmableモジュール
 - **Background Jobs**: SidekiqとRedis

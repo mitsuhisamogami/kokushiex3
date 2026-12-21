@@ -48,5 +48,5 @@ jobs:
           cache-key-prefix: gems
       - name: run rubocop
         run: bundle exec rubocop
-      - name: run erblint
-        run: bundle exec erblint .
+      - name: run erb_lint
+        run: bundle exec erb_lint --lint-all

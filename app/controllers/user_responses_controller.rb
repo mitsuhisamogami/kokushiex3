@@ -29,7 +29,7 @@ class UserResponsesController < ApplicationController
   private
 
   def user_response_params
-    params.require(:user_response).permit(:test_id, choice_ids: [])
+    params.expect(user_response: [:test_id, { choice_ids: [] }])
   end
 
   def sanitized_test_id

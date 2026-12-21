@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-# rubocop:disable RSpec/DescribeClass
+# rubocop:disable-next RSpec/DescribeClass
 RSpec.describe 'major question tag fixture' do
   let(:fixture_path) { Rails.root.join('db/fixtures/production/07_question_major_tag.rb') }
 
@@ -36,4 +36,3 @@ RSpec.describe 'major question tag fixture' do
     expect(source).not_to match(/tag_id: [123][, }]/)
   end
 end
-# rubocop:enable RSpec/DescribeClass
